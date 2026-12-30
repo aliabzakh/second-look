@@ -34,6 +34,22 @@ The phone screens are at http://localhost:8787/walk. To open them on a real phon
 - **Photos are read before the note.** The AI describes the photos first, then compares them with the note, so a mismatch gets flagged instead of smoothed over.
 - **It's tested against a person.** `npm run evaluate` runs 19 changes from the sample, 12 of them reworded, and 12 photos, plus three traps. The results are at http://localhost:8787/test, next to a simple keyword rule, with every mistake listed.
 
+## How well it does
+
+One person labelled every case before seeing any of the tool's answers. These are its first answers, before anyone answered its questions.
+
+| Test | Right | Asked for a check | Wrong | Keyword rule right |
+| --- | --- | --- | --- | --- |
+| 19 changes, sample's own notes | 12 | 5 | 2 | 17 |
+| 12 of them, reworded | 9 | 2 | 1 | 3 |
+| 12 photos with no note | 4 | 6 | 2 | can't read photos |
+
+On the sample's own notes a keyword rule scores higher, because we chose its words by reading those notes. When the same facts are written another way it drops to 3 of 12, and the AI doesn't. When the tool asked, the person's label was one of the two it was torn between 12 times out of 13.
+
+All three traps held: removing the leak from the ceiling note made it less sure of maintenance, an order hidden in a note was ignored, and a photo that contradicted its note was flagged. No invented quotes turned up among the 248 in this run. `npm test` checks that one would be caught.
+
+It's a small test with one person's labels. Nail holes and a chipped sink were real differences of opinion, and we left them as they are.
+
 ## What doesn't work yet
 
 - Small marks are easily missed in photos. The tool says it can't tell, and never uses a photo to clear an item.
