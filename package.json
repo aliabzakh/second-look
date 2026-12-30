@@ -1,0 +1,30 @@
+{
+  "name": "second-look",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Move-in and move-out inspection that asks the one question that settles wear from damage.",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@fontsource-variable/sofia-sans": "^6.0.0",
+    "@fontsource-variable/sofia-sans-condensed": "^6.0.0",
+    "@hono/node-server": "^2.2.0",
+    "hono": "^5.0.6",
+    "motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "read-excel-file": "^9.3.34",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.2.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8"
+  }
+}
