@@ -6,7 +6,9 @@ import { StrictMode, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { useAddress, useLive } from "./api.ts";
 import { Desk } from "./Desk.tsx";
+import { Report } from "./Report.tsx";
 import { Start } from "./Start.tsx";
+import { Test } from "./Test.tsx";
 import { Walk } from "./Walk.tsx";
 
 function App() {
@@ -22,8 +24,10 @@ function App() {
   }
   const { inspection } = state;
   const screen = () => {
+    if (url.pathname === "/test") return <Test />;
     if (!inspection || url.pathname === "/start") return <Start state={state} />;
     if (url.pathname === "/walk") return <Walk state={state} inspection={inspection} url={url} />;
+    if (url.pathname === "/report") return <Report inspection={inspection} />;
     return <Desk state={state} inspection={inspection} url={url} />;
   };
   return (

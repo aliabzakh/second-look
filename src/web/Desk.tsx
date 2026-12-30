@@ -69,6 +69,9 @@ export function Desk({ state, inspection, url }: Props) {
             ) : null,
           )}
           {left > 0 && <p className="quiet">{left === 1 ? "1 item" : `${left} items`} not recorded at move-out yet.</p>}
+          <Link to="/test" className="how-right">
+            How often are suggestions right?
+          </Link>
         </nav>
       </aside>
       <main>
