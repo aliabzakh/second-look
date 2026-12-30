@@ -138,3 +138,27 @@ export type State = {
   /** False until there is an API key. The app then says so and suggests nothing. */
   ai: boolean;
 };
+
+/** One line of the test: what the tool said before anybody answered its question. */
+export type TestCase = {
+  id: string;
+  /** The sample's own notes, the same facts in other words, or a photo with no note. */
+  set: "sheet" | "reworded" | "photo";
+  /** The item whose reference label applies. */
+  of: string;
+  name: string;
+  shown: string;
+  first: Cause;
+  second: Cause;
+  clear: boolean;
+  question: string | null;
+  quotes: number;
+  thrownOut: number;
+  /** What a keyword rule says about the same note. Null for photos, which it can't read. */
+  rule: Cause | null;
+};
+
+export type Trap = { name: string; expect: string; got: string; passed: boolean };
+export type TestRun = { ranAt: string; model: string; cases: TestCase[]; failed: { id: string; why: string }[]; traps: Trap[] };
+export type PersonLabel = { label: Cause | "cant-compare" | "none"; also: Cause[]; why: string };
+export type PersonLabels = Record<string, PersonLabel>;
