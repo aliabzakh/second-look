@@ -125,3 +125,16 @@ export type Inspection = {
   assessments: Record<string, Assessment>;
   decisions: Record<string, Decision>;
 };
+
+/** Everything the screens need. The server sends it again whenever something changes. */
+export type State = {
+  inspection: Inspection | null;
+  /** Items whose move-out line can be copied from the loaded file, for a quick demo. */
+  onSheet: string[];
+  /** Items the AI is looking at right now. */
+  busy: string[];
+  /** Items the AI could not look at, and why. */
+  problems: Record<string, string>;
+  /** False until there is an API key. The app then says so and suggests nothing. */
+  ai: boolean;
+};
