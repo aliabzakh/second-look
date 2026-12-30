@@ -1079,6 +1079,15 @@ legend,
     padding: 0;
     max-width: none;
   }
+  .visits img {
+    height: 40mm;
+    aspect-ratio: auto;
+    object-fit: cover;
+  }
+  .sheet h2,
+  .sheet h2 + p {
+    break-after: avoid;
+  }
   .tape {
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
