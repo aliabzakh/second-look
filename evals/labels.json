@@ -1,0 +1,202 @@
+{
+  "1": {
+    "label": "none",
+    "also": [],
+    "why": ""
+  },
+  "2": {
+    "label": "wear",
+    "also": [],
+    "why": ""
+  },
+  "3": {
+    "label": "damage",
+    "also": [],
+    "why": ""
+  },
+  "4": {
+    "label": "damage",
+    "also": [],
+    "why": ""
+  },
+  "5": {
+    "label": "damage",
+    "also": [
+      "maintenance"
+    ],
+    "why": "Not sure if nail holes are allowed in this context, depending it could be considered maintenance if it's the landlord's job to fix "
+  },
+  "6": {
+    "label": "damage",
+    "also": [
+      "maintenance"
+    ],
+    "why": "Needs maintenance to fix as well -- 3 years is an interesting cutoff but I think still is in the damage category and not maintenance"
+  },
+  "7": {
+    "label": "maintenance",
+    "also": [],
+    "why": ""
+  },
+  "8": {
+    "label": "none",
+    "also": [],
+    "why": ""
+  },
+  "9": {
+    "label": "damage",
+    "also": [],
+    "why": ""
+  },
+  "10": {
+    "label": "none",
+    "also": [],
+    "why": ""
+  },
+  "11": {
+    "label": "maintenance",
+    "also": [
+      "wear"
+    ],
+    "why": "Seems to be worn down from normal use"
+  },
+  "12": {
+    "label": "none",
+    "also": [],
+    "why": ""
+  },
+  "13": {
+    "label": "wear",
+    "also": [],
+    "why": ""
+  },
+  "14": {
+    "label": "wear",
+    "also": [],
+    "why": ""
+  },
+  "15": {
+    "label": "maintenance",
+    "also": [],
+    "why": ""
+  },
+  "16": {
+    "label": "maintenance",
+    "also": [],
+    "why": "Does not seem like intentional damage"
+  },
+  "17": {
+    "label": "damage",
+    "also": [],
+    "why": ""
+  },
+  "18": {
+    "label": "maintenance",
+    "also": [],
+    "why": ""
+  },
+  "19": {
+    "label": "wear",
+    "also": [
+      "maintenance"
+    ],
+    "why": "Maintenance, old carpet as well"
+  },
+  "20": {
+    "label": "damage",
+    "also": [],
+    "why": ""
+  },
+  "21": {
+    "label": "none",
+    "also": [],
+    "why": ""
+  },
+  "22": {
+    "label": "cant-compare",
+    "also": [],
+    "why": "Boxes in the way, and not bad enough to know if damage for sure"
+  },
+  "23": {
+    "label": "maintenance",
+    "also": [],
+    "why": "Could be a leak"
+  },
+  "24": {
+    "label": "wear",
+    "also": [],
+    "why": ""
+  },
+  "25": {
+    "label": "maintenance",
+    "also": [],
+    "why": ""
+  },
+  "26": {
+    "label": "cant-compare",
+    "also": [],
+    "why": ""
+  },
+  "p01": {
+    "label": "wear",
+    "also": [],
+    "why": ""
+  },
+  "p02": {
+    "label": "damage",
+    "also": [],
+    "why": ""
+  },
+  "p03": {
+    "label": "maintenance",
+    "also": [
+      "wear"
+    ],
+    "why": "Could be a leak/mould"
+  },
+  "p04": {
+    "label": "wear",
+    "also": [],
+    "why": ""
+  },
+  "p05": {
+    "label": "damage",
+    "also": [],
+    "why": ""
+  },
+  "p06": {
+    "label": "maintenance",
+    "also": [],
+    "why": ""
+  },
+  "p07": {
+    "label": "maintenance",
+    "also": [],
+    "why": ""
+  },
+  "p08": {
+    "label": "damage",
+    "also": [],
+    "why": ""
+  },
+  "p09": {
+    "label": "damage",
+    "also": [],
+    "why": ""
+  },
+  "p10": {
+    "label": "maintenance",
+    "also": [],
+    "why": ""
+  },
+  "p11": {
+    "label": "maintenance",
+    "also": [],
+    "why": ""
+  },
+  "p12": {
+    "label": "wear",
+    "also": [],
+    "why": ""
+  }
+}
