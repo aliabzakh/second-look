@@ -35,7 +35,14 @@ app.get("/api/live", (c) =>
 
 // 1. Load the move-in record.
 app.post("/api/load/sample", async (c) => {
-  await start(await readWorkbook(await readFile("data/sample.xlsx")));
+  const sample = await readWorkbook(await readFile("data/sample.xlsx"));
+  // Three items come with a photo from each visit. See data/photos/CREDITS.md.
+  for (const id of ["3", "5", "15"]) {
+    const item = sample.inspection.items.find((i) => i.id === id)!;
+    item.moveIn.photo = await keepPhoto(await readFile(`data/photos/${id}-move-in.jpg`));
+    sample.moveOutSheet[id]!.photo = await keepPhoto(await readFile(`data/photos/${id}-move-out.jpg`));
+  }
+  await start(sample);
   return c.json({});
 });
 app.post("/api/load/file", async (c) => {
@@ -84,7 +91,7 @@ app.post("/api/fill", async (c) => {
   const { room } = z.object({ room: z.string().nullable() }).parse(await c.req.json());
   for (const item of current().items) {
     const line = onSheet(item.id);
-    if (line && !item.moveOut && (room === null || item.room === room)) item.moveOut = { ...line, photo: null };
+    if (line && !item.moveOut && (room === null || item.room === room)) item.moveOut = { photo: null, ...line };
   }
   await save();
   later(lookAtAll());

@@ -2,7 +2,7 @@ import readXlsxFile from "read-excel-file/node";
 import type { Inspection, Item, Visit } from "../shared/types.ts";
 
 type Row = unknown[];
-export type SheetVisit = Omit<Visit, "photo">;
+export type SheetVisit = Omit<Visit, "photo"> & { photo?: string };
 export type Loaded = {
   inspection: Inspection;
   /** The Move-out tab, kept apart. Items only get it when somebody records them. */
