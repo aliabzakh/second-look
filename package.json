@@ -31,6 +31,7 @@
     "start": "vite build --logLevel warn && node src/server/index.ts",
     "dev": "node --watch src/server/index.ts & vite",
     "test": "node --test \"test/*.test.ts\"",
-    "check": "tsc -p ."
+    "check": "tsc -p .",
+    "evaluate": "node evals/run.ts"
   }
 }
