@@ -14,7 +14,9 @@ const inRoom = (room: string) => `/walk?room=${encodeURIComponent(room)}`;
 export function Walk({ state, inspection, url }: Props) {
   const item = inspection.items.find((i) => i.id === url.searchParams.get("item"));
   const room = item?.room ?? url.searchParams.get("room");
-  useEffect(() => scrollTo(0, 0), [item?.id, room]);
+  useEffect(() => {
+    scrollTo(0, 0); // In braces: newer Chrome returns a promise here, which React would try to call.
+  }, [item?.id, room]);
 
   if (item) return <Entry key={item.id} item={item} inspection={inspection} />;
   if (room && inspection.items.some((i) => i.room === room)) {
