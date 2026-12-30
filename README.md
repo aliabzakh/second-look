@@ -28,6 +28,8 @@ The phone screens are at http://localhost:8787/walk. To open them on a real phon
 6. **Decide.** A person chooses each label, and can overrule the tool.
 7. **Report.** Labels, both dates' ratings, notes and photos, urgent repairs first.
 
+A finished report on the sample apartment is in [`report/second-look-report.pdf`](report/second-look-report.pdf). Its labels are the ones a person gave the sample's changes.
+
 ## Checks on the AI
 
 - **Every quote is checked.** The AI has to quote the record for each reason. Code looks for those exact words, throws out any that aren't there, halves that cause's score if its main evidence was invented, and shows you what was thrown out.
@@ -62,11 +64,13 @@ It's a small test with one person's labels. Nail holes and a chipped sink were r
 - The apartment and its notes come from the sample spreadsheet supplied with the brief.
 - The floor plan layout is invented. The spreadsheet only names the rooms.
 - The 12 reworded notes in `evals/reworded.json` are ours.
+- Three items have a photo from each visit. In each pair one photo is real and openly licensed, and the other was retouched from it, so the pairs are stand-ins. Credits are in `data/photos/CREDITS.md`.
+- In the video, the phone's camera feed is one of those photos, not a live camera, and the AI's 19-second wait is cut. Everything the AI says in it is real.
 - The test photos are real, openly licensed photos from elsewhere, not from this apartment. Credits are in `evals/photos/CREDITS.md`.
 
 ## Made with
 
-Claude Opus 5.6 through the Anthropic API for suggestions. Claude Code helped write the code. Also Hono, React, Vite, Motion, Zod, read-excel-file, and the Sofia Sans typeface.
+Claude Opus 5.6 through the Anthropic API for suggestions. Claude Code helped write the code. Also Hono, React, Vite, Motion, Zod, read-excel-file, and the Sofia Sans typeface. The video was built with Remotion, with a ready-made voice, music and sound effects from ElevenLabs.
 
 ## Where things are
 
@@ -75,5 +79,7 @@ Claude Opus 5.6 through the Anthropic API for suggestions. Claude Code helped wr
 | `src/shared` | Finding changes, the belief maths, scoring |
 | `src/server` | Loading the file, saving, the AI and its checks |
 | `src/web` | The screens |
+| `data` | The sample spreadsheet and photos |
+| `report` | The finished report on the sample |
 | `evals` | Test cases, the keyword rule, results |
 | `test` | `npm test` |
