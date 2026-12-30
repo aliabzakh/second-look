@@ -128,9 +128,10 @@ app.get("/photos/:name", async (c) => {
 });
 
 app.get("/api/evaluation", async (c) => {
-  const text = await readFile("evals/results.json", "utf8").catch(() => null);
-  return c.json(text ? JSON.parse(text) : null);
+  const read = async (name: string) => JSON.parse(await readFile(`evals/${name}.json`, "utf8").catch(() => "null"));
+  return c.json({ run: await read("results"), labels: (await read("labels")) ?? {} });
 });
+app.use("/evals/photos/*", serveStatic({ root: "." }));
 
 app.use("*", serveStatic({ root: "dist" }));
 app.get("*", serveStatic({ path: "dist/index.html" }));
