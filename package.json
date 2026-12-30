@@ -26,5 +26,11 @@
     "@vitejs/plugin-react": "^6.2.1",
     "typescript": "^7.0.2",
     "vite": "^8.3.8"
+  },
+  "scripts": {
+    "start": "vite build --logLevel warn && node src/server/index.ts",
+    "dev": "node --watch src/server/index.ts & vite",
+    "test": "node --test \"test/*.test.ts\"",
+    "check": "tsc -p ."
   }
 }
