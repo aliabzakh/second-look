@@ -40,8 +40,15 @@ function Results({ run, labels }: { run: TestRun; labels: PersonLabels }) {
   const thrownOut = run.cases.reduce((n, c) => n + c.thrownOut, 0);
   const labelled = Object.keys(labels).length > 0;
   const wrong = run.cases.filter((c) => mark(c, labels) === "wrong");
+  const all = score(run.cases, labels);
   return (
     <>
+      {all.total > 0 && (
+        <p className="total">
+          Across {all.total} cases it was right {all.right} times, asked for a check {all.asked} times and was wrong{" "}
+          {all.wrong} times.
+        </p>
+      )}
       <p>
         One person labelled every case before seeing what the tool said. These are the tool’s first answers, before anyone
         answered its questions. Run on {new Date(run.ranAt).toLocaleDateString("en-GB", { day: "numeric", month: "long" })}{" "}
